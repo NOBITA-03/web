@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Certificate Verification — SRM Group of Technologies</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #f6fbf6;
+      color: #0f1724;
+    }
+    .card {
+      border-radius: 1rem;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    .logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      background: linear-gradient(135deg,#0c9e4c,#1ec75f);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:20px;
+    }
+    .btn-green {
+      background: #0c9e4c;
+      color: #fff;
+    }
+    .btn-green:hover {
+      background: #0a7d3c;
+      color: #fff;
+    }
+    .result {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      background: #f0fff4;
+      border: 1px dashed rgba(12,158,76,0.3);
+    }
+    .notfound {
+      background: #fff6f6;
+      border-color: #ffd6d6;
+    }
+    footer {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #6b7280;
+      text-align: center;
+    }
+    /* Landing animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1s ease forwards;
+    }
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-5">
+    <div class="card p-4 fade-in">
+      <div class="d-flex align-items-center mb-3">
+        <div class="logo me-3">SRM</div>
+        <div>
+          <h1 class="h4 mb-0">SRM Group of Technologies — Certificate Verification</h1>
+          <p class="text-muted small mb-0">Verify internship certificates issued by SRM Group of Technologies.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="p-3 bg-light rounded">
+            <h2 class="h5">Welcome!</h2>
+            <p class="mb-1">Enter your certificate number to confirm authenticity and view details. This tool is for quick verification — for official record-keeping, contact the SRM office.</p>
+            <small class="text-muted">Example certificate format: WDI0027</small>
+          </div>
+          <div class="mt-3">
+            <h5>How verification works</h5>
+            <ol class="text-muted small">
+              <li>Enter certificate number and click <em>Verify</em>.</li>
+              <li>If found, certificate details display below.</li>
+              <li>If not found, you'll receive a not-found message.</li>
+            </ol>
+            <p class="small text-muted">Tip: This demo uses a local sample database. To connect to a real system, hook the form to a server endpoint that queries your certificates database.</p>
+          </div>
+        </div>
+
+        <div class="col-lg-5">
+          <div class="border rounded p-3">
+            <label for="certNo" class="form-label">Enter your certificate number</label>
+            <input id="certNo" type="text" class="form-control" placeholder="e.g. WDI0027">
+            <button id="verifyBtn" class="btn btn-green mt-3 w-100">Verify</button>
+            <div id="result" class="result mt-3" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-4">Produced by <strong>SRM Group of Technologies</strong>. For official confirmation contact the SRM office.</footer>
+    </div>
+  </div>
+
+
+<script>
+  let certDB = {};
+
+  // Load the JSON file dynamically
+  fetch("certificates.json")
+    .then(response => response.json())
+    .then(data => certDB = data)
+    .catch(err => console.error("Error loading certificates.json", err));
+
+  const certNoInput = document.getElementById('certNo');
+  const verifyBtn = document.getElementById('verifyBtn');
+  const resultDiv = document.getElementById('result');
+
+  function renderDetails(data){
+    return `
+      <div class="fw-bold mb-2">Certificate found</div>
+      <div><strong>Name:</strong> ${data.name}</div>
+      <div><strong>Roll No:</strong> ${data.roll}</div>
+      <div><strong>Course:</strong> ${data.course}</div>
+      <div><strong>College:</strong> ${data.college}</div>
+      <div><strong>Internship:</strong> ${data.internship}</div>
+      <div><strong>Period:</strong> ${data.start} to ${data.end} (${data.days} working days)</div>
+      <div><strong>Remarks:</strong> ${data.remarks}</div>
+    `;
+  }
+
+  function renderNotFound(input){
+    return `<div class="fw-bold mb-2">Certificate not found</div>
+    <small class="text-muted">No record matches <strong>${input}</strong>. Please check the number or contact the SRM office.</small>`;
+  }
+
+  verifyBtn.addEventListener('click', ()=>{
+    const val = certNoInput.value.trim();
+    resultDiv.style.display = 'block';
+    resultDiv.classList.remove('notfound');
+    resultDiv.innerHTML = '';
+
+    if(!val){
+      resultDiv.innerHTML = '<small class="text-muted">Please enter a certificate number.</small>';
+      return;
+    }
+
+    const data = certDB[val];
+    if(data){
+      resultDiv.innerHTML = renderDetails(data);
+    } else {
+      resultDiv.classList.add('notfound');
+      resultDiv.innerHTML = renderNotFound(val);
+    }
+  });
+
+  certNoInput.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter') verifyBtn.click();
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "WDI0027": {
+    "name": "Nobita RS",
+    "roll": "24132166504321010",
+    "course": "Postgraduate",
+    "college": "SRM Group of Technologies",
+    "internship": "Web Development Intern at SRMGroupOfTechnologies",
+    "start": "2025-06-16",
+    "end": "2025-07-25",
+    "days": 30,
+    "remarks": "Completed successfully"
+  },
+  "WDI0028": {
+    "name": "sivaguru",
+    "roll": "24132166504321011",
+    "course": "Postgraduate",
+    "college": "SRM Group of Technologies",
+    "internship": "Web Development Intern at SRMGroupOfTechnologies",
+    "start": "2025-06-16",
+    "end": "2025-07-25",
+    "days": 30,
+    "remarks": "Completed successfully"
+  },
+  "WDI0029": {
+    "name": "SAKTHI",
+    "roll": "23620u18080",
+    "course": "B.SC computescience",
+    "college": "tvn",
+    "internship": "web",
+    "start": "23,23,2323",
+    "end": "23.23.2332",
+    "days": 30,
+    "remarks": "pending"
+  }
+}
